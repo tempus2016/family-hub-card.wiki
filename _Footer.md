@@ -1,0 +1,1 @@
+[Repository](https://github.com/tempus2016/family-hub-card) · [Issues](https://github.com/tempus2016/family-hub-card/issues) · [Discussions](https://github.com/tempus2016/family-hub-card/discussions) · MIT licensed
