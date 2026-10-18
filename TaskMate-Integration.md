@@ -107,5 +107,13 @@ account, which is the same rule TaskMate's kiosk card follows. If a child is
 linked, or TaskMate's "require a linked account per child" is on, the sheet
 explains that the tablet can't complete chores for them.
 
-Timed chores are not routed through the timer: ticking one from the card pays
-its flat points. Use TaskMate's own cards when the stopwatch matters.
+## Timed chores
+
+A timed chore opens TaskMate's stopwatch rather than ticking: Start, Pause,
+Resume and Finish, the rate ("10 points every 5 min"), any daily cap, and the
+points earned so far. The card drives TaskMate's `start_timed_task`,
+`pause_timed_task` and `stop_timed_task`, so the timer runs on the server. It
+keeps going if the tablet sleeps or the sheet is closed, shows on the tile as
+"running · 4:12" or "paused · 6:00", and can be finished from a phone. Finish
+creates the completion and pays whole rate blocks, exactly as TaskMate's own
+cards do.
