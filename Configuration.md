@@ -7,12 +7,17 @@ Every option the card accepts, with defaults, and what happens when you get it w
 | Option | Type | Default | Notes |
 |---|---|---|---|
 | `type` | string | — | `custom:family-hub-card` |
-| `view` | string | `agenda` | `agenda`, `columns` or `week`. See [below](#views) |
+| `family_name` | string | — | Header title. Today's date is shown when empty |
+| `home` | string | `calendar` | Screen the card opens on and returns to after idling: `calendar`, `tasks`, `rewards` |
+| `calendar_view` | string | `schedule` | `schedule`, `week`, `month` or `day`. See [below](#views). Legacy `view:` still works (agenda→day, columns→schedule) |
+| `taskmate_rewards` | entity | — | TaskMate's rewards sensor. Adds the Rewards screen |
+| `meals_calendar` | entity | — | A calendar whose events show as a meal pill at the top of each day |
+| `chore_calendars` | entity or list | — | Calendars whose events are chores. TaskMate's `calendar.taskmate_*` are recognised automatically. Shown as one "n chores" pill per person per day, not a card each |
 | `refresh_interval` | number | `300` | Seconds between polls. **Clamped to a minimum of 60** |
 | `chore_filter` | string | `today` | `today` or `all`. Anything else is treated as `today` |
 | `confirm_window` | number | `3` | Seconds to undo a tick before it is sent. `0` sends immediately |
-| `inline_chores` | boolean | `true` | Put a chore's tick box on its matching calendar event and drop it from the list. `false` keeps a separate chore list |
-| `tabs` | boolean | `false` | Calendar and Tasks tabs; the Tasks tab is a Skylight-style board grouped by morning, afternoon and evening. Turns `inline_chores` off |
+| `inline_chores` | boolean | `true` | Put a tick box on a calendar event that matches a chore |
+| `hide_completed` | boolean | `false` | Hide done tiles on the Tasks screen by default |
 | `week_start` | string | `monday` | `monday`, `sunday`, or `today` for a rolling seven days |
 | `max_completed` | number | `3` | Completed items from a stock to-do list kept visible, struck through. `0` hides them. TaskMate lists are unaffected |
 | `shared_calendars` | entity or list | — | Calendars for the whole family, shown once as a neutral row rather than under each person |
@@ -72,9 +77,10 @@ Names are slugged (lowercased, non-alphanumerics to dashes) to form the internal
 
 | Value | Behaviour |
 |---|---|
-| `agenda` | The merged timeline. See [Agenda View](Agenda-View) |
-| `columns` | One column per person: their day, then their chores |
-| `week` | Seven days from the start of the week (`week_start`), today highlighted. Daily chores collapse into one counted chip per day. Falls back to agenda below 900px |
+| `schedule` | Seven columns of stacked event cards from the start of the week, today's number in a red circle. Skylight's default |
+| `week` | A timed grid with an hour gutter; cards sized by duration, side by side when they overlap |
+| `month` | Six weeks of chips, three per day then "+n more". Tap a day to open it |
+| `day` | One day's cards with a now-line |
 
 They're accepted rather than rejected so that a config written today keeps working when those views land. If you see `view "columns" is not implemented yet — rendering agenda` in the console, that's why.
 
@@ -123,6 +129,20 @@ A person's colour is used for their timeline bar, avatar background, name text a
 ---
 
 **See also:** [Getting Started](Getting-Started) · [Chores](Chores) · [TaskMate Integration](TaskMate-Integration)
+
+## Screens and the rail
+
+The rail on the left (a bar along the bottom on a phone) switches between
+Calendar, Tasks, Rewards (when `taskmate_rewards` is set) and Settings. The
+avatars in the header filter people in and out. After `return_to_today`
+seconds idle the card goes back to `home`, today, `calendar_view`, with every
+filter cleared.
+
+## Device settings
+
+The Settings screen stores theme, home screen, calendar view and hide-completed
+in the browser's local storage, per device, overriding the YAML above. "Use
+dashboard defaults" clears them.
 
 ## Language and time format
 
