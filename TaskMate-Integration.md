@@ -93,3 +93,19 @@ If in doubt, check Developer Tools → States first. If the sensor already shows
 ---
 
 **See also:** [Chores](Chores) · [Configuration](Configuration) · [Troubleshooting](Troubleshooting)
+
+## Chores that need a note, photo or count
+
+TaskMate refuses a plain tick on open-ended chores (they need a note), photo
+chores and quantity chores (they need a number). On the card those chores open
+a sheet instead: a text box, the tablet's camera, or a stepper capped at the
+chore's maximum, and both fields when a chore needs two. The sheet submits
+through `taskmate.complete_chore`, so the chore's approval rules apply.
+
+This works for any child who is not linked to their own Home Assistant
+account, which is the same rule TaskMate's kiosk card follows. If a child is
+linked, or TaskMate's "require a linked account per child" is on, the sheet
+explains that the tablet can't complete chores for them.
+
+Timed chores are not routed through the timer: ticking one from the card pays
+its flat points. Use TaskMate's own cards when the stopwatch matters.
