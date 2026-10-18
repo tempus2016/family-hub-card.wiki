@@ -11,6 +11,14 @@ Every option the card accepts, with defaults, and what happens when you get it w
 | `refresh_interval` | number | `300` | Seconds between polls. **Clamped to a minimum of 60** |
 | `chore_filter` | string | `today` | `today` or `all`. Anything else is treated as `today` |
 | `confirm_window` | number | `3` | Seconds to undo a tick before it is sent. `0` sends immediately |
+| `inline_chores` | boolean | `true` | Put a chore's tick box on its matching calendar event and drop it from the list. `false` keeps a separate chore list |
+| `tabs` | boolean | `false` | Calendar and Tasks tabs; the Tasks tab is a Skylight-style board grouped by morning, afternoon and evening. Turns `inline_chores` off |
+| `week_start` | string | `monday` | `monday`, `sunday`, or `today` for a rolling seven days |
+| `max_completed` | number | `3` | Completed items from a stock to-do list kept visible, struck through. `0` hides them. TaskMate lists are unaffected |
+| `shared_calendars` | entity or list | — | Calendars for the whole family, shown once as a neutral row rather than under each person |
+| `shared_name` | string | `Family` | Label for the shared row |
+| `shared_color` | CSS colour | grey | Colour for the shared row |
+| `return_to_today` | number | `120` | Seconds after paging before the card snaps back to today. `0` disables |
 | `taskmate_chores` | entity | — | TaskMate's chores sensor, for completed-today rows |
 | `header` | object | — | See [Header](Header) |
 | `people` | list | — | **Required.** At least one entry |
@@ -19,8 +27,8 @@ Every option the card accepts, with defaults, and what happens when you get it w
 
 | Option | Type | Default | Notes |
 |---|---|---|---|
-| `clock` | boolean | `true` | 24-hour clock, updated on the minute |
-| `weather` | entity | — | A `weather.*` entity; its `temperature` attribute is shown |
+| `clock` | boolean | `true` | Clock updated on the minute. 12- or 24-hour follows the Home Assistant profile |
+| `weather` | entity | — | A `weather.*` entity; its condition icon and `temperature` attribute are shown |
 | `subtitle` | string | — | An entity id (rendered as its state) or a literal string |
 
 ## `people[]`
@@ -32,7 +40,9 @@ Every option the card accepts, with defaults, and what happens when you get it w
 | `todo` | entity | — | One `todo.*` entity |
 | `color` | CSS colour | palette | Colour bar, avatar and points figure |
 | `initials` | string | first letter | Shown in the avatar circle |
-| `points` | entity | — | A points sensor; shown as a balance beside the name |
+| `points` | entity | — | A points sensor; shown as a balance beside the name. TaskMate's `current_streak`, `avatar` and `avatar_image` attributes are read from it too |
+| `person` | entity | — | A `person.*` entity; its photo becomes the avatar |
+| `picture` | URL | — | An image for the avatar. Wins over `person` and TaskMate's image |
 
 Each person needs `calendars`, `todo`, or both.
 
@@ -48,7 +58,9 @@ The card validates config at `setConfig` time and throws with a message naming t
 | ``unknown `view` "…" — expected one of agenda, columns, week`` | Typo in `view` |
 | `` every person needs a `name` `` | A `people` entry with no `name` |
 | ``"Ana" needs `calendars` or `todo` `` | A person with neither data source |
-| `duplicate person name "Ana"` | Two people whose names slug to the same id |
+| `duplicate person name "Ana"` | Two people whose names slug to the same id, or a person named "Family" while `shared_calendars` is set |
+| ``unknown `week_start` "…"`` | Anything other than `monday`, `sunday` or `today` |
+| `"sensor.ana" is not a person entity for "Ana"` | `person:` set to something outside the `person.` domain |
 
 Names are slugged (lowercased, non-alphanumerics to dashes) to form the internal person id, so `Ana` and `ana!` collide. Give them distinguishable names.
 
@@ -61,8 +73,8 @@ Names are slugged (lowercased, non-alphanumerics to dashes) to form the internal
 | Value | Behaviour |
 |---|---|
 | `agenda` | The merged timeline. See [Agenda View](Agenda-View) |
-| `columns` | Accepted, renders agenda, logs a console warning |
-| `week` | Accepted, renders agenda, logs a console warning |
+| `columns` | One column per person: their day, then their chores |
+| `week` | Seven days from the start of the week (`week_start`), today highlighted. Daily chores collapse into one counted chip per day. Falls back to agenda below 900px |
 
 They're accepted rather than rejected so that a config written today keeps working when those views land. If you see `view "columns" is not implemented yet — rendering agenda` in the console, that's why.
 
@@ -111,3 +123,9 @@ A person's colour is used for their timeline bar, avatar background, name text a
 ---
 
 **See also:** [Getting Started](Getting-Started) · [Chores](Chores) · [TaskMate Integration](TaskMate-Integration)
+
+## Language and time format
+
+Labels follow the Home Assistant profile language. English and Portuguese ship
+today; English is the fallback for anything else. Times follow the profile's
+time format setting (12-hour, 24-hour, or by language).
