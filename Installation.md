@@ -12,12 +12,14 @@ Family Hub is a single JavaScript file. Installing it means getting `family-hub-
 
 ## Install via HACS (recommended)
 
-1. Open **HACS → Frontend**.
-2. Menu (⋮) → **Custom repositories**.
-3. Repository: `tempus2016/family-hub-card`, category: **Lovelace**. Add.
-4. Find **Family Hub Card** in the list and click **Download**.
-5. HACS usually adds the Lovelace resource for you. If it doesn't, add it manually — see below.
-6. **Hard-refresh** the browser (Ctrl/Cmd + Shift + R).
+Family Hub Card is in the default HACS store, so there's no custom repository to add.
+
+[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=tempus2016&repository=family-hub-card&category=plugin)
+
+1. Click the button above, or open **HACS** and search for **Family Hub Card**.
+2. Click **Download**.
+3. HACS usually adds the Lovelace resource for you. If it doesn't, add it manually — see below.
+4. **Hard-refresh** the browser (Ctrl/Cmd + Shift + R).
 
 Updates arrive the same way: HACS shows an update, you download it, then hard-refresh.
 
