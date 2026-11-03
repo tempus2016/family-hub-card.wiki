@@ -146,6 +146,6 @@ dashboard defaults" clears them.
 
 ## Language and time format
 
-Labels follow the Home Assistant profile language. English and Portuguese ship
+Labels follow the Home Assistant profile language. English, Portuguese and German ship
 today; English is the fallback for anything else. Times follow the profile's
 time format setting (12-hour, 24-hour, or by language).
