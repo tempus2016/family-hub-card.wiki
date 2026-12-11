@@ -34,6 +34,8 @@ card_mod:
     }
 ```
 
+Set any of these from the card config with `variables:` (with or without the `--fh-` prefix), e.g. `variables: { fab: "#2f7d5b" }`; they apply over whichever theme is showing. `style:` adds CSS inside the card. Part names: `rail`, `header`, `chips`, `banner`, `screen`, `fab`, `person-card`, `side-box`, `column`, `tile`, `event`, `all-day` (so `family-hub-card::part(tile)` also works from outside). Ten named themes (`paper`, `fjord`, `forest`, `candy`, `chalkboard`, `sunset`, `midnight`, `high_contrast` and the two Skylight looks), `ha` for the Home Assistant theme, a `night_theme`, and `wallpaper` behind the board are covered in the README's Themes and Wallpaper sections.
+
 ---
 
 ## Two type tiers, and why there isn't a third

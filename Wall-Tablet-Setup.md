@@ -79,6 +79,12 @@ Lowering it to 60 means five times the HTTP calls for no perceptible gain on the
 
 ---
 
+## Photo frame when idle
+
+`ambient:` turns the tablet into a photo frame after `after` seconds without a touch (300 by default): a cross-fading slideshow from a Media folder (`media-source://media_source/local/<folder>`), URLs or `image.*` entities, with the clock, weather, now and next, dinner and chores left. A tap returns to the home screen. `dim_start` / `dim_end` / `dim` lower the brightness overnight.
+
+---
+
 ## Screen burn-in
 
 OLED tablets showing a static layout for weeks will burn in. The card's layout is largely static by design. Mitigations that don't hurt usability:
