@@ -9,7 +9,7 @@ Every option the card accepts, with defaults, and what happens when you get it w
 | `type` | string | — | `custom:family-hub-card` |
 | `family_name` | string | — | Header title. Today's date is shown when empty |
 | `home` | string | `calendar` | Screen the card opens on and returns to after idling: `today`, `calendar`, `tasks`, `meals`, `lists`, `house`, `rewards`. Falls back to Calendar (or the first rail screen) when hidden by `screens` |
-| `calendar_view` | string | `schedule` | `schedule`, `week`, `month` or `day`. See [below](#views). Legacy `view:` still works (agenda→day, columns→schedule) |
+| `calendar_view` | string | `schedule` | `schedule`, `three`, `week`, `month`, `day` or `agenda`. See [below](#views). Legacy `view:` still works (agenda→day, columns→schedule) |
 | `taskmate_rewards` | entity | — | TaskMate's rewards sensor. Adds the Rewards screen |
 | `meals_calendar` | entity | — | A calendar whose events show as a meal pill at the top of each day |
 | `chore_calendars` | entity or list | — | Calendars whose events are chores. TaskMate's `calendar.taskmate_*` are recognised automatically. Shown as one "n chores" pill per person per day, not a card each |
@@ -112,18 +112,20 @@ Names are slugged (lowercased, non-alphanumerics to dashes) to form the internal
 
 ## Views
 
-`view` is validated against three values but only one is implemented:
+`calendar_view` picks the view the card opens on; the view switcher in the header, the Settings screen and the editor change it too. The arrows page by the view's length, and a horizontal swipe pages any view.
 
 | Value | Behaviour |
 |---|---|
 | `schedule` | Seven columns of stacked event cards from the start of the week, today's number in a red circle. Skylight's default |
 | `week` | A timed grid with an hour gutter; cards sized by duration, side by side when they overlap |
 | `month` | Six weeks of chips, three per day then "+n more". Tap a day to open it |
+| `three` | Today and the next two days, with wider columns |
 | `day` | One day's cards with a now-line |
+| `agenda` | Two weeks as a list that skips empty days |
 
 Multi-day events, such as a school holiday or an overnight shift, show on every day they cover. On the later days of a timed event the card shows only its end time (for example "– 07:00"); in the `week` view those later days sit in the all-day strip.
 
-They're accepted rather than rejected so that a config written today keeps working when those views land. If you see `view "columns" is not implemented yet — rendering agenda` in the console, that's why.
+The old `view:` key still works: `agenda` becomes `day` and `columns` becomes `schedule`.
 
 ---
 
