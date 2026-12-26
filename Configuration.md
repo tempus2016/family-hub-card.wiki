@@ -44,7 +44,7 @@ Every option the card accepts, with defaults, and what happens when you get it w
 | `my_view` | boolean | `true` | Put the signed-in person first when a person's `user:` matches the Home Assistant login |
 | `vote` | entity or object | — | A to-do list for the family vote on Lists. A `todo.*` entity or `{ entity, name }` |
 | `wallpaper` | string | — | A picture URL, gradient, `image.*`/`camera.*` entity or `media-source://` picture behind the board. See the README's Wallpaper and photo frame section |
-| `ambient` | object | — | Photo frame after a quiet spell: `after`, `photos`, `interval`, `dim_start`, `dim_end`, `dim`. See [Wall-Tablet Setup](Wall-Tablet-Setup#photo-frame-when-idle) |
+| `ambient` | object | — | Photo frame after a quiet spell: `after`, `photos`, `interval`, `shuffle`, `fit`, `dim_start`, `dim_end`, `dim`. See [Wall-Tablet Setup](Wall-Tablet-Setup#photo-frame-when-idle) |
 | `taskmate_bounties` | entity | `sensor.taskmate_bounties` | TaskMate's bounty sensor, for Up for grabs on Tasks. Found automatically when `taskmate_chores` is set |
 | `rotations` | list | — | Jobs that pass round the family: `name`, `people`, `every` (day or week), `start`, `icon`. See the README's Tasks section |
 | `taskmate_approvals` | entity | `sensor.taskmate_pending_approvals` | TaskMate's pending approvals sensor, for the waiting pile on Tasks. Found automatically when `taskmate_chores` is set |

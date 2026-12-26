@@ -81,7 +81,9 @@ Lowering it to 60 means five times the HTTP calls for no perceptible gain on the
 
 ## Photo frame when idle
 
-`ambient:` turns the tablet into a photo frame after `after` seconds without a touch (300 by default): a cross-fading slideshow from a Media folder (`media-source://media_source/local/<folder>`), URLs or `image.*` entities, with the clock, weather, now and next, dinner and chores left. A tap returns to the home screen. `dim_start` / `dim_end` / `dim` lower the brightness overnight.
+`ambient:` turns the tablet into a photo frame after `after` seconds without a touch (300 by default): a cross-fading slideshow from a Media folder (`media-source://media_source/local/<folder>`), URLs or `image.*` entities, with the clock, weather, now and next, dinner and chores left. Swipe left or right for the next or previous photo; a tap returns to the home screen. Photos that fail to load are skipped. `dim_start` / `dim_end` / `dim` lower the brightness overnight.
+
+`shuffle: true` plays the photos in a fresh random order each time the frame opens, with no repeats until every photo has shown (handy for big folders). `fit` sets how each photo fills the screen: `cover` (the default) fills it and may crop, `contain` shows the whole photo on a dark background, and `filled` shows the whole photo over a blurred, darkened copy of itself, so portrait photos on a landscape tablet are never cropped and never get plain bars.
 
 ---
 
